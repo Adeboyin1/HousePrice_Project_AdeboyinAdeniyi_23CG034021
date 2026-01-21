@@ -1,0 +1,6 @@
+Name: [Your Full Name]
+Matric Number: [Your Matric Number]
+Machine Learning Algorithm Used: Random Forest Regressor
+Model Persistence Method Used: Joblib
+Live URL of Hosted Application: [Your Deployed URL - e.g., https://yourapp.onrender.com]
+GitHub Repository Link: [Your GitHub Repo URL - e.g., https://github.com/username/HousePrice_Project]

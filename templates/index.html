@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Price Prediction System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 100%;
+            padding: 40px;
+        }
+
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input[type="number"],
+        input[type="text"],
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="number"]:focus,
+        input[type="text"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .input-hint {
+            font-size: 12px;
+            color: #999;
+            margin-top: 4px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            text-align: center;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result h2 {
+            color: white;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .result .price {
+            color: white;
+            font-size: 36px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .error {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fee;
+            border: 2px solid #fcc;
+            border-radius: 8px;
+            color: #c33;
+            text-align: center;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .features-grid .form-group {
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 600px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 25px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+        }
+
+        .footer {
+            text-align: center;
+            color: #999;
+            font-size: 12px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏠 House Price Predictor</h1>
+        <p class="subtitle">Enter house details to get an estimated price</p>
+
+        <form method="POST" action="/predict">
+            <div class="features-grid">
+                <div class="form-group">
+                    <label for="overall_qual">Overall Quality (1-10)</label>
+                    <input type="number" id="overall_qual" name="overall_qual" 
+                           min="1" max="10" required 
+                           value="{{ input_data.overall_qual if input_data else '7' }}">
+                    <div class="input-hint">Material and finish quality</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="year_built">Year Built</label>
+                    <input type="number" id="year_built" name="year_built" 
+                           min="1800" max="2025" required 
+                           value="{{ input_data.year_built if input_data else '2000' }}">
+                    <div class="input-hint">Original construction year</div>
+                </div>
+            </div>
+
+            <div class="features-grid">
+                <div class="form-group">
+                    <label for="gr_liv_area">Living Area (sq ft)</label>
+                    <input type="number" id="gr_liv_area" name="gr_liv_area" 
+                           min="0" step="1" required 
+                           value="{{ input_data.gr_liv_area if input_data else '1500' }}">
+                    <div class="input-hint">Above grade living area</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="total_bsmt_sf">Basement Area (sq ft)</label>
+                    <input type="number" id="total_bsmt_sf" name="total_bsmt_sf" 
+                           min="0" step="1" required 
+                           value="{{ input_data.total_bsmt_sf if input_data else '1000' }}">
+                    <div class="input-hint">Total basement area</div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="garage_cars">Garage Capacity (cars)</label>
+                <input type="number" id="garage_cars" name="garage_cars" 
+                       min="0" max="5" step="1" required 
+                       value="{{ input_data.garage_cars if input_data else '2' }}">
+                <div class="input-hint">Number of cars that fit</div>
+            </div>
+
+            <div class="form-group">
+                <label for="neighborhood">Neighborhood</label>
+                <select id="neighborhood" name="neighborhood" required>
+                    {% for n in neighborhoods %}
+                    <option value="{{ n }}" 
+                            {% if input_data and input_data.neighborhood == n %}selected{% endif %}>
+                        {{ n }}
+                    </option>
+                    {% endfor %}
+                </select>
+                <div class="input-hint">Select the neighborhood</div>
+            </div>
+
+            <button type="submit">🔮 Predict Price</button>
+        </form>
+
+        {% if prediction %}
+        <div class="result">
+            <h2>Predicted House Price</h2>
+            <div class="price">{{ prediction }}</div>
+        </div>
+        {% endif %}
+
+        {% if error %}
+        <div class="error">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        <div class="footer">
+            Powered by Random Forest Machine Learning
+        </div>
+    </div>
+</body>
+</html>
