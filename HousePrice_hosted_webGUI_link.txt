@@ -2,5 +2,5 @@ Name: Adeniyi Adeboyin Toluwalope
 Matric Number: 23CG034021
 Machine Learning Algorithm Used: Random Forest Regressor
 Model Persistence Method Used: Joblib
-Live URL of Hosted Application: [Your Deployed URL - e.g., https://yourapp.onrender.com]
+Live URL of Hosted Application: https://houseprice-project-adeboyinadeniyi.onrender.com
 GitHub Repository Link: https://github.com/Adeboyin1/HousePrice_Project_AdeboyinAdeniyi_23CG034021
