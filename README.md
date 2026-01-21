@@ -49,7 +49,7 @@ The Random Forest model achieves excellent performance:
 
 ### 1. Clone the Repository
 ```bash
-git clone [[your-github-url]](https://github.com/Adeboyin1/HousePrice_Project_AdeboyinAdeniyi_23CG034021)
+git clone (https://github.com/Adeboyin1/HousePrice_Project_AdeboyinAdeniyi_23CG034021)
 cd HousePrice_Project_AdeboyinAdeniyi_23CG034021)
 ```
 
