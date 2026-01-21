@@ -22,7 +22,7 @@ This project implements a house price prediction system using the "House Prices:
 ## 🚀 Project Structure
 
 ```
-HousePrice_Project_yourName_matricNo/
+HousePrice_Project_AdeboyinAdeniyi_23CG034021/
 │
 ├── app.py                              # Flask web application
 ├── requirements.txt                     # Python dependencies
@@ -49,8 +49,8 @@ The Random Forest model achieves excellent performance:
 
 ### 1. Clone the Repository
 ```bash
-git clone [your-github-url]
-cd HousePrice_Project_yourName_matricNo
+git clone [[your-github-url]](https://github.com/Adeboyin1/HousePrice_Project_AdeboyinAdeniyi_23CG034021)
+cd HousePrice_Project_AdeboyinAdeniyi_23CG034021)
 ```
 
 ### 2. Install Dependencies
@@ -71,33 +71,7 @@ python app.py
 
 The app will be available at `http://localhost:5000`
 
-## 🌐 Deployment Guide
-
-### Option 1: Render.com (Recommended)
-
-1. Create a Render account at [render.com](https://render.com)
-2. Click "New +" → "Web Service"
-3. Connect your GitHub repository
-4. Configure:
-   - **Environment**: Python 3
-   - **Build Command**: `pip install -r requirements.txt`
-   - **Start Command**: `gunicorn app:app`
-5. Click "Create Web Service"
-
-### Option 2: PythonAnywhere.com
-
-1. Create account at [pythonanywhere.com](https://www.pythonanywhere.com)
-2. Upload your project files
-3. Create a new web app (Flask)
-4. Configure WSGI file to point to your app
-5. Install dependencies in a virtualenv
-6. Reload the web app
-
-### Option 3: Streamlit Cloud
-
-1. Convert app.py to use Streamlit (if using Streamlit version)
-2. Push to GitHub
-3. Deploy at [streamlit.io](https://streamlit.io/cloud)
+it.io/cloud)
 
 ## 📝 Usage
 
@@ -141,12 +115,12 @@ The application also provides a REST API endpoint:
 
 ## 📦 Dependencies
 
-- Flask 3.0.0 - Web framework
-- NumPy 1.24.3 - Numerical computing
-- Pandas 2.0.3 - Data manipulation
-- scikit-learn 1.3.0 - Machine learning
-- joblib 1.3.2 - Model serialization
-- gunicorn 21.2.0 - Production server
+- Flask - Web framework
+- NumPy - Numerical computing
+- Pandas - Data manipulation
+- scikit-learn - Machine learning
+- joblib - Model serialization
+- gunicorn - Production server
 
 ## 🎯 Model Training Details
 
@@ -179,8 +153,8 @@ The application also provides a REST API endpoint:
 
 ## 👤 Author
 
-**Name**: [Your Name]  
-**Matric Number**: [Your Matric Number]  
+**Name**: Adeniyi Adeboyin Toluwalope  
+**Matric Number**: 23CG034021
 **Course**: Machine Learning Project
 
 ## 📄 License
